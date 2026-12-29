@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Software Development Stack in the AI Era</title>
+  <meta name="description" content="An interactive guide to the base system components every modern AI-era product needs: version control, databases, caching, storage, notifications, auth, monitoring, security, CDN, secrets, payments and AI coding tools." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a class="brand" href="#top" aria-label="AI Stack home">
+        <img src="assets/favicon.svg" alt="" width="30" height="30" />
+        <span>AI<b>Stack</b></span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#stack">Stack</a>
+        <a href="#ai-stack">AI Stack</a>
+        <a href="#frameworks">Frameworks</a>
+        <a href="#ai-labs">RAG &amp; Agents</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#git-lab">Git</a>
+        <a href="#db-lab">Databases</a>
+        <a href="#labs">Labs</a>
+        <a href="#process">Process</a>
+        <a href="#ai-tools">AI Tools</a>
+        <a href="#growth">Growth</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Switch between light and dark theme"></button>
+      </div>
+    </div>
+    <div class="nav__progress" id="scrollProgress"></div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy reveal">
+          <span class="eyebrow"><i data-icon="sparkles"></i> Interactive guide · 2026 edition</span>
+          <h1>The Software Development Stack <span class="grad">in the AI Era</span></h1>
+          <p class="lead">
+            AI writes code faster than ever, but every real product still stands on the same foundation:
+            version control, databases, caching, storage, auth, monitoring, security and payments.
+            On top of it sits the new <b>AI stack</b>: LLMs, frameworks, agents, MCP tools, vector search, guardrails and evals.
+            Explore every layer, pick your tools, and try it hands-on.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#stack"><i data-icon="layers"></i> Explore the stack</a>
+            <a class="btn btn--ghost" href="#ai-stack"><i data-icon="brain"></i> Explore the AI stack</a>
+          </div>
+          <dl class="stats">
+            <div><dt data-count="12">0</dt><dd>Base layers</dd></div>
+            <div><dt data-count="48" id="statLogos">0</dt><dd>Tools &amp; logos</dd></div>
+            <div><dt data-count="14" id="statAi">0</dt><dd>AI layers</dd></div>
+            <div><dt data-count="8">0</dt><dd>Hands-on labs</dd></div>
+          </dl>
+        </div>
+        <div class="hero__visual reveal" aria-label="The stack, layer by layer">
+          <div class="seg" id="towerSwitch" role="tablist" aria-label="Which stack to show">
+            <button role="tab" data-tower="base" aria-selected="true"><i data-icon="layers"></i> Base system</button>
+            <button role="tab" data-tower="ai" aria-selected="false"><i data-icon="brain"></i> AI stack</button>
+          </div>
+          <div class="tower" id="tower"></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+    </section>
+
+    <!-- ============ STACK GRID ============ -->
+    <section class="section" id="stack">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="layers"></i> Base system components</span>
+          <h2>12 layers every system needs, AI or not</h2>
+          <p>Click any card to learn what it does, why it matters in the AI era, and which tools to use. Add tools to <b>My Stack</b> as you go.</p>
+        </header>
+        <div class="toolbar reveal">
+          <div class="chips" id="groupFilter" role="tablist" aria-label="Filter layers"></div>
+          <label class="search">
+            <i data-icon="search"></i>
+            <input id="search" type="search" placeholder="Search layers or tools… (press /)" autocomplete="off" />
+          </label>
+        </div>
+        <div class="cards" id="cards"></div>
+        <p class="empty" id="emptyState" hidden>No layer or tool matches that search.</p>
+      </div>
+    </section>
+
+    <!-- ============ AI STACK ============ -->
+    <section class="section section--ai" id="ai-stack">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="brain"></i> The modern AI stack</span>
+          <h2>14 AI layers on top of your base system</h2>
+          <p>From GPUs and foundation models up to agents and the app your users see, plus the layers that keep AI safe, observable and affordable. Click any layer for details and tools.</p>
+        </header>
+        <div class="toolbar reveal">
+          <div class="chips" id="aiGroupFilter" role="tablist" aria-label="Filter AI layers"></div>
+          <label class="search">
+            <i data-icon="search"></i>
+            <input id="aiSearch" type="search" placeholder="Search AI tools, e.g. LangGraph" autocomplete="off" />
+          </label>
+        </div>
+        <div class="aimap reveal" id="aiMap"></div>
+        <p class="empty" id="aiEmpty" hidden>No AI layer or tool matches that search.</p>
+      </div>
+    </section>
+
+    <!-- ============ FRAMEWORKS ============ -->
+    <section class="section section--alt" id="frameworks">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><img class="eyebrow__logo" src="assets/logos/langchain.svg" alt="" /> AI frameworks</span>
+          <h2>Which AI framework should you use?</h2>
+          <p>LangChain, LlamaIndex, LangGraph, CrewAI, agent SDKs… Pick what you're building and get a recommendation, then compare them side by side.</p>
+        </header>
+        <div class="dbpick reveal">
+          <div class="dbpick__options" id="fwOptions" role="radiogroup" aria-label="What are you building?"></div>
+          <div class="dbpick__result" id="fwResult" aria-live="polite"></div>
+        </div>
+        <div class="fwtable reveal">
+          <div class="fwtable__head">
+            <h3><i data-icon="list-tree"></i> Framework comparison</h3>
+            <div class="chips" id="fwLangs" aria-label="Filter by language"></div>
+          </div>
+          <div class="fwtable__scroll">
+            <table>
+              <thead><tr><th>Framework</th><th>Languages</th><th>Type</th><th>Learning curve</th><th>Best for</th><th><span class="sr-only">Add</span></th></tr></thead>
+              <tbody id="fwBody"></tbody>
+            </table>
+          </div>
+          <p class="muted small">A rough guide to help you start. Every framework here is actively developed, so check the docs for the latest features.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI LABS ============ -->
+    <section class="section" id="ai-labs">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="sparkles"></i> AI labs</span>
+          <h2>See RAG and AI agents work, step by step</h2>
+          <p>Ask the RAG pipeline a question about this website, or give an agent a task and watch it call MCP tools. It will ask your permission before doing anything risky.</p>
+        </header>
+        <div class="tabs reveal" role="tablist" id="aiLabTabs">
+          <button role="tab" data-ailab="rag"><i data-icon="database-zap"></i> RAG pipeline</button>
+          <button role="tab" data-ailab="agent"><img src="assets/logos/modelcontextprotocol.svg" alt="" class="invert-dark" /> Agent + MCP tools</button>
+        </div>
+
+        <!-- RAG -->
+        <div class="lab lab--wide" data-ailab-panel="rag">
+          <form class="ask" id="ragForm" autocomplete="off">
+            <i data-icon="message-circle-question"></i>
+            <input id="ragInput" aria-label="Your question" placeholder="Ask anything about the stack…" maxlength="160" />
+            <button class="btn btn--primary" type="submit" id="ragGo"><i data-icon="send"></i> Ask</button>
+          </form>
+          <div class="chips ask__chips" id="ragChips"></div>
+          <ol class="pipe" id="ragPipe"></ol>
+          <div class="rag">
+            <div class="rag__col">
+              <div class="panel-sm"><p class="m__label" id="ragChunksLabel">Retrieved context</p><div id="ragChunks"><p class="muted small">Ask a question to search the knowledge base.</p></div></div>
+              <div class="panel-sm"><p class="m__label">Prompt sent to the LLM</p><pre class="codebox" id="ragPrompt">…</pre></div>
+            </div>
+            <div class="rag__col">
+              <div class="panel-sm"><p class="m__label">Answer</p><div class="answer" id="ragAnswer"><p class="muted small">The grounded answer will appear here, with citations.</p></div></div>
+              <div class="panel-sm"><p class="m__label">Trace (what an observability tool records)</p><div class="trace" id="ragTrace"></div></div>
+            </div>
+          </div>
+          <p class="muted small">Simulated: keyword scoring stands in for real embeddings, and the "LLM" writes its answer from the retrieved text. The steps are the same as in a real RAG app.</p>
+        </div>
+
+        <!-- Agent -->
+        <div class="lab lab--wide" data-ailab-panel="agent" hidden>
+          <div class="agent">
+            <div class="agent__side">
+              <p class="m__label">Give the agent a task</p>
+              <div class="agent__tasks" id="agentTasks" role="radiogroup" aria-label="Agent task"></div>
+              <button class="btn btn--primary" id="agentRun"><i data-icon="play"></i> Run agent</button>
+              <p class="m__label agent__mcp-label"><img src="assets/logos/modelcontextprotocol.svg" alt="" class="invert-dark" /> Connected MCP servers</p>
+              <ul class="mcp" id="mcpList"></ul>
+            </div>
+            <div class="agent__main">
+              <div class="agent__bar"><span><i data-icon="bot"></i> Agent loop</span><em id="agentIter">step 0 / max 8</em></div>
+              <ol class="transcript" id="agentLog"><li class="muted small">Pick a task and press <b>Run agent</b>.</li></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section class="section section--alt" id="architecture">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="workflow"></i> How it all connects</span>
+          <h2>Follow a request through the system</h2>
+          <p>Pick a scenario and press <b>Run</b>. Watch the request travel from the user's browser to the database and back, and see which layer does what. Click any box to open its details.</p>
+        </header>
+        <div class="flow-controls reveal">
+          <div class="chips" id="scenarioChips"></div>
+          <button class="btn btn--primary" id="runFlow"><i data-icon="play"></i> Run</button>
+        </div>
+        <div class="flow reveal" id="flow"></div>
+        <div class="flow-side reveal">
+          <span class="flow-side__label">Supporting services</span>
+          <div class="flow-side__items" id="flowSide"></div>
+        </div>
+        <div class="console reveal">
+          <div class="console__bar"><span></span><span></span><span></span><b>request.log</b><em id="flowTotal"></em></div>
+          <ol class="console__body" id="flowLog"><li class="muted">Press Run to send a request…</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GIT LAB ============ -->
+    <section class="section" id="git-lab">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><img class="eyebrow__logo" src="assets/logos/git.svg" alt="" /> Version control lab</span>
+          <h2>Try Git yourself: init, add, commit, push, pull</h2>
+          <p>Type commands in the terminal or use the buttons. Watch your files move from your folder → staging → your local repository → GitHub.</p>
+        </header>
+        <div class="git reveal">
+          <div class="git__left">
+            <div class="terminal">
+              <div class="console__bar"><span></span><span></span><span></span><b>~/ai-stack-demo — zsh</b></div>
+              <div class="terminal__out" id="gitOut" aria-live="polite"></div>
+              <form class="terminal__in" id="gitForm" autocomplete="off">
+                <span class="prompt">$</span>
+                <input id="gitInput" aria-label="Type a git command" placeholder="type: git init" spellcheck="false" />
+              </form>
+            </div>
+            <div class="git__buttons" id="gitButtons"></div>
+            <div class="git__actions">
+              <button class="btn btn--small" id="gitEdit"><i data-icon="file-plus"></i> Edit a file</button>
+              <button class="btn btn--small" id="gitTeammate"><i data-icon="users"></i> Teammate pushes</button>
+              <button class="btn btn--small btn--ghost" id="gitReset"><i data-icon="rotate-ccw"></i> Reset</button>
+            </div>
+          </div>
+          <div class="git__right">
+            <ol class="checklist" id="gitChecklist"></ol>
+            <div class="zones" id="gitZones"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DB LAB ============ -->
+    <section class="section section--alt" id="db-lab">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="database"></i> Database chooser</span>
+          <h2>SQL, NoSQL or Vector: which one do you need?</h2>
+          <p>Pick what you're building and get a recommendation from the tools covered in the lecture.</p>
+        </header>
+        <div class="dbtypes reveal" id="dbTypes"></div>
+        <div class="dbpick reveal">
+          <div class="dbpick__options" id="dbOptions" role="radiogroup" aria-label="What are you building?"></div>
+          <div class="dbpick__result" id="dbResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LABS ============ -->
+    <section class="section" id="labs">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="flask-conical"></i> Hands-on labs</span>
+          <h2>See caching, rate limiting, auth and notifications in action</h2>
+          <p>Small simulations that show what these layers actually do.</p>
+        </header>
+        <div class="tabs reveal" role="tablist" id="labTabs">
+          <button role="tab" data-tab="cache"><img src="assets/logos/redis.svg" alt="" /> Caching</button>
+          <button role="tab" data-tab="rate"><i data-icon="gauge"></i> Rate limiting</button>
+          <button role="tab" data-tab="jwt"><img src="assets/logos/jsonwebtokens.svg" alt="" class="invert-dark" /> JWT auth</button>
+          <button role="tab" data-tab="notify"><i data-icon="bell"></i> Notifications</button>
+        </div>
+
+        <!-- Cache -->
+        <div class="lab" data-panel="cache">
+          <div class="lab__controls">
+            <h3>Redis cache-aside</h3>
+            <p>The first request misses the cache and goes to the database (slow). Later requests are served from Redis memory (fast) until the TTL expires.</p>
+            <label class="switch"><input type="checkbox" id="cacheOn" checked /> <span></span> Cache enabled</label>
+            <div class="row">
+              <button class="btn btn--primary" id="cacheFetch"><i data-icon="download"></i> Fetch user:42</button>
+              <button class="btn btn--ghost" id="cacheFlush"><i data-icon="trash-2"></i> Flush cache</button>
+            </div>
+            <div class="kpis">
+              <div><b id="cacheHits">0</b><span>Hits</span></div>
+              <div><b id="cacheMiss">0</b><span>Misses</span></div>
+              <div><b id="cacheRate">0%</b><span>Hit rate</span></div>
+              <div><b id="cacheTTL">—</b><span>TTL left</span></div>
+            </div>
+          </div>
+          <div class="lab__viz">
+            <div class="bars" id="cacheBars"><p class="muted">Response times will appear here</p></div>
+            <div class="legend"><span class="dot dot--hit"></span> Cache hit (~2 ms) <span class="dot dot--miss"></span> Database (~120 ms)</div>
+          </div>
+        </div>
+
+        <!-- Rate limit -->
+        <div class="lab" data-panel="rate" hidden>
+          <div class="lab__controls">
+            <h3>Token bucket rate limiter</h3>
+            <p>Each request uses one token. The bucket holds 5 tokens and refills one every 2 seconds. With no tokens left, the server answers <code>429 Too Many Requests</code>.</p>
+            <div class="row">
+              <button class="btn btn--primary" id="rateSend"><i data-icon="send"></i> Send request</button>
+              <button class="btn btn--danger" id="rateSpam"><i data-icon="zap"></i> Spam 10 (bot)</button>
+            </div>
+            <div class="kpis">
+              <div><b id="rateOk">0</b><span>200 OK</span></div>
+              <div><b id="rateBlocked">0</b><span>429 blocked</span></div>
+            </div>
+          </div>
+          <div class="lab__viz">
+            <div class="bucket" id="rateBucket" aria-label="Tokens left"></div>
+            <ol class="reqlog" id="rateLog"></ol>
+          </div>
+        </div>
+
+        <!-- JWT -->
+        <div class="lab" data-panel="jwt" hidden>
+          <div class="lab__controls">
+            <h3>Log in → receive a JWT</h3>
+            <p>After login the server signs a token. The browser sends it with every request in the <code>Authorization: Bearer …</code> header. Anyone can read a JWT, but no one can change it without breaking the signature.</p>
+            <form id="jwtForm" class="form">
+              <label>Name <input id="jwtName" value="Aisha" maxlength="24" /></label>
+              <label>Role
+                <select id="jwtRole"><option>user</option><option>admin</option><option>pro</option></select>
+              </label>
+              <button class="btn btn--primary" type="submit"><i data-icon="key-round"></i> Log in</button>
+            </form>
+            <button class="btn btn--small btn--ghost" id="jwtTamper" disabled><i data-icon="wand-sparkles"></i> Try to tamper with the payload</button>
+          </div>
+          <div class="lab__viz">
+            <div class="jwt" id="jwtOut"><p class="muted">Log in to generate a token.</p></div>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="lab" data-panel="notify" hidden>
+          <div class="lab__controls">
+            <h3>Send a notification</h3>
+            <p>Choose a channel, write a message, and see how it reaches the user, plus which provider you'd typically use.</p>
+            <div class="chips" id="notifyChannels"></div>
+            <label class="field">Message <input id="notifyMsg" value="Your OTP is 482913. Valid for 5 minutes." maxlength="90" /></label>
+            <button class="btn btn--primary" id="notifySend"><i data-icon="send"></i> Send</button>
+            <p class="hint" id="notifyHint"></p>
+          </div>
+          <div class="lab__viz">
+            <div class="phone" id="phone">
+              <div class="phone__notch"></div>
+              <div class="phone__time" id="phoneTime">9:41</div>
+              <div class="phone__screen" id="phoneScreen"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section section--alt" id="process">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="list-checks"></i> Project development process</span>
+          <h2>From idea to production in 11 steps</h2>
+          <p>BRD → PRD → HLD → LLD → Sprint planning → Wireframing → Architecture → Coding → Testing → Fixing → Deployment. Click a step or press play.</p>
+        </header>
+        <div class="process reveal">
+          <div class="process__bar"><div class="process__fill" id="procFill"></div></div>
+          <ol class="process__steps" id="procSteps"></ol>
+          <div class="process__nav">
+            <button class="icon-btn" id="procPrev" aria-label="Previous step" data-icon="chevron-left"></button>
+            <button class="btn btn--small" id="procPlay"><i data-icon="play"></i> Play</button>
+            <button class="icon-btn" id="procNext" aria-label="Next step" data-icon="chevron-right"></button>
+          </div>
+          <article class="process__detail" id="procDetail" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI TOOLS ============ -->
+    <section class="section" id="ai-tools">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><img class="eyebrow__logo" src="assets/logos/cursor.svg" alt="" /> AI coding tools</span>
+          <h2>Code at the speed of thought, with Cursor</h2>
+          <p>Describe what you want in plain English and the AI proposes the change. Press <b>Generate</b> to watch it happen.</p>
+        </header>
+        <div class="ai reveal">
+          <div class="editor">
+            <div class="editor__bar">
+              <span></span><span></span><span></span>
+              <b>userService.js</b>
+              <img src="assets/logos/cursor.svg" alt="Cursor" class="editor__logo" />
+            </div>
+            <div class="editor__prompt">
+              <i data-icon="sparkles"></i>
+              <input id="aiPrompt" aria-label="Prompt" />
+              <button class="btn btn--small btn--primary" id="aiGo">Generate</button>
+            </div>
+            <pre class="editor__code" id="aiCode"></pre>
+            <div class="editor__foot" id="aiFoot"></div>
+          </div>
+          <div class="ai__tools" id="aiTools"></div>
+        </div>
+        <h3 class="subhead reveal">Best practices for coding with AI</h3>
+        <div class="practices reveal" id="practices"></div>
+      </div>
+    </section>
+
+    <!-- ============ GROWTH ============ -->
+    <section class="section section--alt" id="growth">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><i data-icon="megaphone"></i> Marketing &amp; entrepreneurship</span>
+          <h2>Build it, then make people care</h2>
+          <p>A great product with no audience is a hobby. Build in public, pick a sustainable business model, and know your numbers, especially AI costs.</p>
+        </header>
+        <div class="growth reveal">
+          <div class="panel">
+            <h3><i data-icon="share-2"></i> Build a social media presence</h3>
+            <div class="social" id="social"></div>
+            <ul class="tips">
+              <li><i data-icon="check"></i> Pick 1–2 platforms where your users already spend time.</li>
+              <li><i data-icon="check"></i> Post consistently: progress, demos, lessons learned.</li>
+              <li><i data-icon="check"></i> Start a waitlist or email list from day one.</li>
+              <li><i data-icon="check"></i> Talk to users every week, and let feedback steer the roadmap.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3><i data-icon="trending-up"></i> Is your AI product sustainable?</h3>
+            <div class="calc" id="calc"></div>
+          </div>
+        </div>
+        <h3 class="subhead reveal">Business models</h3>
+        <div class="models reveal" id="models"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="26" height="26" /><span>AI<b>Stack</b></span></a>
+        <p class="muted">An interactive guide to the base system components of modern software.</p>
+      </div>
+      <p class="muted small">
+        Brand logos from <a href="https://simpleicons.org" target="_blank" rel="noopener">Simple Icons</a> (CC0); line icons from
+        <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (ISC). Letter badges stand in for brands not in that open set.
+        All trademarks belong to their respective owners.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============ MY STACK ============ -->
+  <button class="fab" id="fab" aria-label="Open My Stack"><i data-icon="layers"></i> My Stack <span class="fab__count" id="fabCount">0</span></button>
+  <aside class="drawer" id="drawer" aria-label="My Stack" aria-hidden="true">
+    <div class="drawer__head">
+      <h3><i data-icon="layers"></i> My Stack</h3>
+      <button class="icon-btn" id="drawerClose" aria-label="Close" data-icon="x"></button>
+    </div>
+    <div class="drawer__presets">
+      <span class="muted small">Start from a preset:</span>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot">
+      <button class="btn btn--primary" id="stackCopy"><i data-icon="copy"></i> Copy as text</button>
+      <button class="btn btn--ghost" id="stackClear"><i data-icon="trash-2"></i> Clear</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ MODAL ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div class="modal__inner" id="modalBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/logos.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/data-ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
