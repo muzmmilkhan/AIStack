@@ -27,6 +27,7 @@
         <a href="#git-lab">Git</a>
         <a href="#db-lab">Databases</a>
         <a href="#labs">Labs</a>
+        <a href="#devops-labs">DevOps</a>
         <a href="#process">Process</a>
         <a href="#ai-tools">AI Tools</a>
         <a href="#growth">Growth</a>
@@ -57,10 +58,10 @@
             <a class="btn btn--ghost" href="#ai-stack"><i data-icon="brain"></i> Explore the AI stack</a>
           </div>
           <dl class="stats">
-            <div><dt data-count="12">0</dt><dd>Base layers</dd></div>
+            <div><dt data-count="13" id="statBase">0</dt><dd>Base layers</dd></div>
             <div><dt data-count="48" id="statLogos">0</dt><dd>Tools &amp; logos</dd></div>
             <div><dt data-count="14" id="statAi">0</dt><dd>AI layers</dd></div>
-            <div><dt data-count="8">0</dt><dd>Hands-on labs</dd></div>
+            <div><dt data-count="17" id="statLabs">0</dt><dd>Hands-on labs</dd></div>
           </dl>
         </div>
         <div class="hero__visual reveal" aria-label="The stack, layer by layer">
@@ -274,14 +275,18 @@
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow"><i data-icon="flask-conical"></i> Hands-on labs</span>
-          <h2>See caching, rate limiting, auth and notifications in action</h2>
-          <p>Small simulations that show what these layers actually do.</p>
+          <h2>See caching, auth, storage, secrets, payments and security in action</h2>
+          <p>Small simulations that show what each base layer actually does. Pick a tab and try it.</p>
         </header>
         <div class="tabs reveal" role="tablist" id="labTabs">
           <button role="tab" data-tab="cache"><img src="assets/logos/redis.svg" alt="" /> Caching</button>
           <button role="tab" data-tab="rate"><i data-icon="gauge"></i> Rate limiting</button>
           <button role="tab" data-tab="jwt"><img src="assets/logos/jsonwebtokens.svg" alt="" class="invert-dark" /> JWT auth</button>
           <button role="tab" data-tab="notify"><i data-icon="bell"></i> Notifications</button>
+          <button role="tab" data-tab="storage"><img src="assets/logos/aws-s3.svg" alt="" /> File storage</button>
+          <button role="tab" data-tab="secrets"><img src="assets/logos/vault.svg" alt="" /> Secrets</button>
+          <button role="tab" data-tab="pay"><img src="assets/logos/stripe.svg" alt="" /> Payments</button>
+          <button role="tab" data-tab="crypto"><i data-icon="lock"></i> Encryption</button>
         </div>
 
         <!-- Cache -->
@@ -364,11 +369,283 @@
             </div>
           </div>
         </div>
+
+        <!-- File storage (S3) -->
+        <div class="lab" data-panel="storage" hidden>
+          <div class="lab__controls">
+            <h3>Upload to Amazon S3 with a presigned URL</h3>
+            <p>Big files shouldn't pass through your API server. Instead, the server signs a short-lived upload link, the browser sends the file straight to the bucket, and the bucket itself stays private.</p>
+            <p class="m__label">Pick a file</p>
+            <div class="chips" id="s3Files"></div>
+            <label class="btn btn--small btn--ghost filepick"><i data-icon="file-plus"></i> Use your own file<input type="file" id="s3Own" /></label>
+            <p class="muted small">Your own file never leaves this browser tab. The upload is simulated.</p>
+            <div class="row"><button class="btn btn--primary" id="s3Upload"><i data-icon="upload"></i> Upload</button></div>
+            <ol class="seq" id="s3Seq"></ol>
+            <div class="kpis">
+              <div><b id="s3Count">0</b><span>Objects</span></div>
+              <div><b id="s3Size">0 KB</b><span>Stored</span></div>
+              <div><b id="s3Cost">$0.00</b><span>Cost / month</span></div>
+            </div>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <div class="bucket-box">
+              <div class="bucket-box__head"><img src="assets/logos/aws-s3.svg" alt="" /><div><b>s3://ai-stack-uploads</b><small>Region ap-south-1 · Block all public access: ON</small></div></div>
+              <div class="objects" id="s3Objects"></div>
+            </div>
+            <div class="browser">
+              <div class="browser__bar"><span></span><span></span><span></span><code id="s3Url">about:blank</code></div>
+              <div class="browser__body" id="s3View"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secrets -->
+        <div class="lab" data-panel="secrets" hidden>
+          <div class="lab__controls">
+            <h3>Keep the API key out of Git</h3>
+            <p>This code has a Stripe secret key pasted straight into it. Work through the steps: move the key into an environment variable, keep it out of GitHub, then load the real key from Vault in production.</p>
+            <ol class="mission" id="secSteps"></ol>
+            <button class="btn btn--small btn--ghost" id="secReset"><i data-icon="rotate-ccw"></i> Start over</button>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <div class="mini-editor">
+              <div class="mini-editor__tabs" id="secTabs" role="tablist" aria-label="Project files"></div>
+              <pre class="codebox" id="secCode"></pre>
+            </div>
+            <div class="terminal terminal--short">
+              <div class="console__bar"><span></span><span></span><span></span><b>~/ai-stack-demo — zsh</b></div>
+              <div class="terminal__out" id="secOut" aria-live="polite"></div>
+            </div>
+            <div class="envs" id="secEnvs"></div>
+          </div>
+        </div>
+
+        <!-- Payments -->
+        <div class="lab" data-panel="pay" hidden>
+          <div class="lab__controls">
+            <h3>Stripe checkout with test cards</h3>
+            <p>Card details go from the browser straight to Stripe, never to your server. Your server hears the result through a signed <b>webhook</b>, and only then unlocks what the customer paid for.</p>
+            <form class="checkout" id="payForm" autocomplete="off">
+              <div class="checkout__item"><span class="logo logo--icon" data-icon="sparkles"></span><div><b>AI Stack Pro</b><small>Monthly subscription</small></div><b>$9.00</b></div>
+              <label>Card number <input id="payCard" inputmode="numeric" maxlength="19" value="4242 4242 4242 4242" spellcheck="false" /></label>
+              <div class="checkout__row">
+                <label>Expiry <input id="payExp" value="12 / 34" maxlength="7" /></label>
+                <label>CVC <input id="payCvc" value="123" maxlength="4" inputmode="numeric" /></label>
+              </div>
+              <label class="check"><input type="checkbox" id="payDouble" /> The customer double-clicks <b>Pay</b></label>
+              <button class="btn btn--primary" type="submit" id="payGo"><i data-icon="lock"></i> Pay $9.00</button>
+            </form>
+            <p class="m__label">Stripe test cards</p>
+            <div class="chips" id="payCards"></div>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <ol class="events" id="payLog"></ol>
+            <div id="payResult"></div>
+          </div>
+        </div>
+
+        <!-- Encryption -->
+        <div class="lab" data-panel="crypto" hidden>
+          <div class="lab__controls">
+            <h3>Encrypt the traffic, hash the passwords</h3>
+            <p>These are two different jobs. <b>HTTPS (TLS)</b> encrypts data while it travels, so nobody on the network can read it. <b>Password hashing</b> makes stored passwords useless to a thief, even if the whole database leaks.</p>
+            <label class="field">Password <input id="cryPass" value="sunshine123" maxlength="40" spellcheck="false" autocomplete="off" /></label>
+            <label class="switch"><input type="checkbox" id="cryTls" /> <span></span> HTTPS (TLS) on</label>
+            <div class="row"><button class="btn btn--danger" id="cryLeak"><i data-icon="database"></i> Simulate a database leak</button></div>
+            <p class="muted small">The hashes are real: SHA-256 and PBKDF2 run in your browser with the Web Crypto API. Nothing is sent anywhere.</p>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <div class="panel-sm"><p class="m__label" id="cryWireLabel">What a hacker on café Wi-Fi sees</p><pre class="codebox wire" id="cryWire"></pre></div>
+            <div class="panel-sm"><p class="m__label">How the password is stored · two users, same password</p><div class="hashes" id="cryHashes"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEVOPS LABS ============ -->
+    <section class="section section--alt" id="devops-labs">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow"><img class="eyebrow__logo" src="assets/logos/docker.svg" alt="" /> DevOps labs</span>
+          <h2>Ship it and run it: Docker, CI/CD, Kubernetes, CDN and monitoring</h2>
+          <p>Writing the code is only half the job. See how it gets packaged, tested, deployed, scaled, delivered around the world and watched in production.</p>
+        </header>
+        <div class="tabs reveal" role="tablist" id="opsTabs">
+          <button role="tab" data-ops="docker"><img src="assets/logos/docker.svg" alt="" /> Docker</button>
+          <button role="tab" data-ops="cicd"><img src="assets/logos/githubactions.svg" alt="" /> CI/CD</button>
+          <button role="tab" data-ops="k8s"><img src="assets/logos/kubernetes.svg" alt="" /> Kubernetes</button>
+          <button role="tab" data-ops="cdn"><img src="assets/logos/cloudflare.svg" alt="" /> CDN</button>
+          <button role="tab" data-ops="monitor"><img src="assets/logos/grafana.svg" alt="" /> Monitoring</button>
+        </div>
+
+        <!-- Docker -->
+        <div class="lab" data-ops-panel="docker">
+          <div class="lab__controls">
+            <h3>Build an image, run containers</h3>
+            <p>A <b>Dockerfile</b> is a recipe. <code>docker build</code> turns it into an <b>image</b>: a stack of read-only layers holding your code and everything it needs. <code>docker run</code> starts a <b>container</b>, a running copy of that image. The same image behaves the same on your laptop, in CI and in production.</p>
+            <div class="dfile">
+              <div class="dfile__head"><img src="assets/logos/docker.svg" alt="" /> Dockerfile <span class="dfile__dirty" id="dkDirty"></span></div>
+              <ol class="dfile__lines" id="dkLines"></ol>
+            </div>
+            <label class="switch"><input type="checkbox" id="dkSmart" checked /> <span></span> Smart order: copy package.json first</label>
+            <div class="row">
+              <button class="btn btn--primary" id="dkBuild"><i data-icon="hammer"></i> docker build</button>
+              <button class="btn" id="dkRun"><i data-icon="play"></i> docker run</button>
+            </div>
+            <div class="row row--tight">
+              <button class="btn btn--small" id="dkCode"><i data-icon="code-xml"></i> Edit server.js</button>
+              <button class="btn btn--small" id="dkDep"><i data-icon="file-plus"></i> Add a dependency</button>
+            </div>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <div class="kpis">
+              <div><b id="dkTime">—</b><span>Last build</span></div>
+              <div><b id="dkCached">—</b><span>Steps from cache</span></div>
+              <div><b id="dkSize">—</b><span>Image size</span></div>
+            </div>
+            <div class="terminal terminal--short">
+              <div class="console__bar"><span></span><span></span><span></span><b>~/my-app — docker</b></div>
+              <div class="terminal__out" id="dkOut" aria-live="polite"></div>
+            </div>
+            <div class="dk">
+              <div><p class="m__label">Image layers</p><div class="layers" id="dkLayers"></div></div>
+              <div><p class="m__label">Containers</p><div class="ctrs" id="dkCtrs"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CI/CD -->
+        <div class="lab lab--wide" data-ops-panel="cicd" hidden>
+          <div class="split">
+            <div class="split__side">
+              <h3>A GitHub Actions pipeline</h3>
+              <p class="muted">Every push runs the same checks automatically. Code reaches users only if every step passes, so a robot catches the broken commit instead of a customer.</p>
+              <p class="m__label">Pick a commit to push</p>
+              <div class="agent__tasks" id="ciScen" role="radiogroup" aria-label="Commit to push"></div>
+              <button class="btn btn--primary" id="ciPush"><i data-icon="git-commit-horizontal"></i> git push</button>
+              <pre class="codebox ci__yaml" aria-label="Workflow file"><span class="tk-c"># .github/workflows/ship.yml</span>
+<span class="tk-k">on</span>: push
+<span class="tk-k">jobs</span>:
+  ship:
+    <span class="tk-k">runs-on</span>: ubuntu-latest
+    <span class="tk-k">steps</span>:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: docker build -t my-app .
+      - run: ./deploy.sh staging
+      - run: ./deploy.sh production</pre>
+            </div>
+            <div class="split__main">
+              <ol class="pipe pipe--7" id="ciPipe"></ol>
+              <div class="cicd__grid">
+                <div class="console console--flat">
+                  <div class="console__bar"><span></span><span></span><span></span><b>workflow run</b><em id="ciRun"></em></div>
+                  <ol class="console__body" id="ciLog"><li class="muted">Push a commit to start the workflow…</li></ol>
+                </div>
+                <div class="panel-sm">
+                  <p class="m__label">Production</p>
+                  <div id="ciProd"></div>
+                  <p class="m__label ci__histlabel">Deploy history</p>
+                  <ol class="history" id="ciHist"></ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kubernetes -->
+        <div class="lab" data-ops-panel="k8s" hidden>
+          <div class="lab__controls">
+            <h3>Autoscaling and self-healing</h3>
+            <p>Kubernetes runs several copies (<b>pods</b>) of your container behind a load balancer. The autoscaler adds pods when traffic rises and removes them when it falls. If a pod crashes, Kubernetes replaces it without anyone waking up.</p>
+            <div class="slider"><label for="k8sLoad">Traffic <output id="k8sLoadOut">300 req/s</output></label><input type="range" id="k8sLoad" min="0" max="2400" step="50" value="300" /></div>
+            <label class="switch"><input type="checkbox" id="k8sHpa" checked /> <span></span> Autoscaler (HPA): 2–10 pods at 70% CPU</label>
+            <div class="row">
+              <button class="btn btn--small" id="k8sSpike"><i data-icon="zap"></i> Traffic spike</button>
+              <button class="btn btn--small btn--danger" id="k8sKill"><i data-icon="circle-alert"></i> Crash a pod</button>
+            </div>
+            <div class="k8s__manual" id="k8sManual">
+              <span>Replicas by hand</span>
+              <button class="icon-btn" id="k8sMinus" aria-label="Remove a pod" data-icon="minus"></button>
+              <b id="k8sReplicas">2</b>
+              <button class="icon-btn" id="k8sPlus" aria-label="Add a pod" data-icon="plus"></button>
+            </div>
+            <div class="kpis">
+              <div><b id="k8sPods">2</b><span>Pods ready</span></div>
+              <div><b id="k8sCpu">0%</b><span>Average CPU</span></div>
+              <div><b id="k8sLat">0 ms</b><span>p95 latency</span></div>
+              <div><b id="k8sErr">0</b><span>Failed req/s</span></div>
+            </div>
+          </div>
+          <div class="lab__viz lab__viz--top">
+            <div class="lb"><span class="lb__icon" data-icon="route"></span><div><b>Load balancer (Service)</b><small id="k8sLbTxt"></small></div></div>
+            <div class="pods" id="k8sGrid"></div>
+            <div class="console console--flat">
+              <div class="console__bar"><span></span><span></span><span></span><b>kubectl get events --watch</b></div>
+              <ol class="console__body console__body--short" id="k8sLog"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- CDN -->
+        <div class="lab lab--wide" data-ops-panel="cdn" hidden>
+          <div class="split">
+            <div class="split__side">
+              <h3>Edge caching around the world</h3>
+              <p class="muted">Your origin server is in Virginia, USA. Without a CDN, a visitor in Sydney waits for every file to cross the planet. With Cloudflare, the first visitor in each region fills the nearby edge cache, and everyone after them is served locally.</p>
+              <label class="switch"><input type="checkbox" id="cdnOn" /> <span></span> CDN on (Cloudflare)</label>
+              <div class="row">
+                <button class="btn btn--primary" id="cdnAll"><i data-icon="globe"></i> Load from every city</button>
+                <button class="btn btn--small btn--ghost" id="cdnPurge"><i data-icon="trash-2"></i> Purge cache</button>
+              </div>
+              <p class="m__label">Or load from one city</p>
+              <div class="chips" id="cdnCities"></div>
+              <div class="kpis cdn__kpis">
+                <div><b id="cdnAvg">—</b><span>Avg load time</span></div>
+                <div><b id="cdnHit">—</b><span>Cache hit ratio</span></div>
+                <div><b id="cdnOrigin">0</b><span>Origin requests</span></div>
+              </div>
+            </div>
+            <div class="split__main">
+              <div class="map" id="cdnMap"></div>
+              <p class="m__label">Last load time for <code>GET /hero.jpg</code> (480 KB)</p>
+              <div class="lat" id="cdnLat"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Monitoring -->
+        <div class="lab lab--wide" data-ops-panel="monitor" hidden>
+          <div class="split">
+            <div class="split__side">
+              <h3>Watch production like an SRE</h3>
+              <p class="muted">Prometheus collects metrics from your app every few seconds, Grafana draws them, and alert rules page the on-call engineer when something breaks. The logs (ELK) explain why.</p>
+              <p class="m__label">What's happening in production?</p>
+              <div class="agent__tasks" id="monScen" role="radiogroup" aria-label="Production situation"></div>
+              <p class="hint" id="monHint"></p>
+              <p class="m__label">Alert rules</p>
+              <ul class="rules" id="monRules"></ul>
+            </div>
+            <div class="split__main">
+              <div class="charts" id="monCharts"></div>
+              <div class="mon__bottom">
+                <div class="console console--flat">
+                  <div class="console__bar"><span></span><span></span><span></span><b>Kibana · logs</b></div>
+                  <ol class="console__body console__body--short" id="monLogs"></ol>
+                </div>
+                <div class="panel-sm"><p class="m__label">Alerts</p><ol class="alerts" id="monAlerts"><li class="muted small">No alerts. All quiet.</li></ol></div>
+              </div>
+              <details class="mon__table"><summary>Show the last 10 readings as a table</summary><div id="monTable"></div></details>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ============ PROCESS ============ -->
-    <section class="section section--alt" id="process">
+    <section class="section" id="process">
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow"><i data-icon="list-checks"></i> Project development process</span>
@@ -389,7 +666,7 @@
     </section>
 
     <!-- ============ AI TOOLS ============ -->
-    <section class="section" id="ai-tools">
+    <section class="section section--alt" id="ai-tools">
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow"><img class="eyebrow__logo" src="assets/logos/cursor.svg" alt="" /> AI coding tools</span>
@@ -419,7 +696,7 @@
     </section>
 
     <!-- ============ GROWTH ============ -->
-    <section class="section section--alt" id="growth">
+    <section class="section" id="growth">
       <div class="container">
         <header class="section__head reveal">
           <span class="eyebrow"><i data-icon="megaphone"></i> Marketing &amp; entrepreneurship</span>
@@ -492,6 +769,7 @@
   <script src="js/logos.js"></script>
   <script src="js/data.js"></script>
   <script src="js/data-ai.js"></script>
+  <script src="js/labs-extra.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -93,6 +93,8 @@ window.CATEGORIES = [
       { name: "Azure Blob Storage", logo: "azure-blob", bestFor: "Object storage for the Microsoft Azure ecosystem" },
       { name: "Google Cloud Storage", logo: "googlecloudstorage", bestFor: "Object storage tightly integrated with GCP and AI services" },
     ],
+    lab: "labs",
+    labTab: "storage",
   },
   {
     id: "notifications",
@@ -162,6 +164,8 @@ window.CATEGORIES = [
       { name: "Sentry", logo: "sentry", bestFor: "Error tracking with full stack traces" },
       { name: "Datadog", logo: "datadog", bestFor: "All-in-one hosted observability platform" },
     ],
+    lab: "devops-labs",
+    labTab: "monitor",
   },
   {
     id: "security",
@@ -205,6 +209,32 @@ window.CATEGORIES = [
       { name: "AWS CloudFront", logo: "aws-cloudfront", bestFor: "AWS's CDN, pairs naturally with S3" },
       { name: "Vercel Edge Network", logo: "vercel", bestFor: "Zero-config CDN for front-end apps" },
     ],
+    lab: "devops-labs",
+    labTab: "cdn",
+  },
+  {
+    id: "deploy",
+    name: "Deployment & Hosting",
+    short: "Docker · Kubernetes · Render",
+    icon: "container",
+    color: "#2496ED",
+    group: "ops",
+    tagline: "Package once, run anywhere, ship many times a day.",
+    description:
+      "Docker packages your app and everything it needs into an image that runs the same everywhere. A CI/CD pipeline tests and deploys every push automatically. In production, a platform like Render or a Kubernetes cluster runs your containers, restarts them if they crash and adds copies when traffic grows.",
+    aiTip:
+      "Let AI draft your Dockerfile and CI workflow, then read every line: drafts often skip health checks, run as root or bake secrets into the image.",
+    concepts: ["Container", "Image & layers", "CI/CD pipeline", "Staging vs production", "Autoscaling", "Health checks", "Rollback", "Zero-downtime deploy"],
+    tools: [
+      { name: "Docker", logo: "docker", bestFor: "Package your app into a portable container image" },
+      { name: "Kubernetes", logo: "kubernetes", bestFor: "Run containers at scale: autoscaling, self-healing, rolling updates" },
+      { name: "Render", logo: "render", bestFor: "Simple hosting for web apps, static sites, workers and databases" },
+      { name: "Vercel", logo: "vercel", bestFor: "Front-end and Next.js hosting with preview deploys for every pull request" },
+      { name: "AWS ECS & Lambda", logo: "aws", bestFor: "Containers and serverless functions on AWS" },
+      { name: "Google Cloud Run", logo: "googlecloud", bestFor: "Run a container that scales to zero when idle" },
+    ],
+    lab: "devops-labs",
+    labTab: "docker",
   },
   {
     id: "env",
@@ -224,6 +254,8 @@ window.CATEGORIES = [
       { name: "AWS Parameter Store", logo: "aws-parameter-store", bestFor: "Simple, low-cost config and secrets for AWS apps" },
       { name: "dotenv", logo: "dotenv", bestFor: ".env files for local development" },
     ],
+    lab: "labs",
+    labTab: "secrets",
   },
   {
     id: "payments",
@@ -243,6 +275,8 @@ window.CATEGORIES = [
       { name: "Razorpay", logo: "razorpay", bestFor: "India: UPI, cards, net-banking and wallets" },
       { name: "PayPal", logo: "paypal", bestFor: "Trusted checkout for international buyers" },
     ],
+    lab: "labs",
+    labTab: "pay",
   },
   {
     id: "ai-tools",
@@ -542,9 +576,9 @@ window.BIZ_MODELS = [
 ];
 
 window.PRESETS = {
-  "AI SaaS Starter": ["GitHub", "Supabase", "Pinecone", "Redis", "AWS S3", "SendGrid", "Clerk", "Sentry", "cdn:Cloudflare", "dotenv", "Stripe", "Cursor"],
+  "AI SaaS Starter": ["GitHub", "Supabase", "Pinecone", "Redis", "AWS S3", "SendGrid", "Clerk", "Sentry", "cdn:Cloudflare", "dotenv", "Stripe", "Render", "Cursor"],
   "India-first Startup": ["GitHub", "NeonDB", "MongoDB Atlas", "Redis", "AWS S3", "Exotel", "Firebase (FCM)", "Firebase Auth", "Grafana", "cdn:Cloudflare", "AWS Parameter Store", "Razorpay", "Cursor"],
-  "Modern AI Agent App": ["GitHub", "Supabase", "Redis", "AWS S3", "Clerk", "Sentry", "cdn:Cloudflare", "dotenv", "Stripe", "Claude Code",
+  "Modern AI Agent App": ["GitHub", "Supabase", "Redis", "AWS S3", "Clerk", "Sentry", "cdn:Cloudflare", "dotenv", "Stripe", "Docker", "Claude Code",
     "llms:Claude", "OpenRouter", "LangGraph", "Model Context Protocol", "pgvector", "Unstructured", "Langfuse", "Guardrails AI", "Next.js", "Vercel AI SDK"],
-  "Enterprise Grade": ["GitLab", "PostgreSQL", "Pinecone", "Redis", "Azure Blob Storage", "Amazon SES", "Auth0", "Prometheus", "Grafana", "ELK Stack", "Firewall / WAF", "AWS CloudFront", "HashiCorp Vault", "Stripe", "GitHub Copilot"],
+  "Enterprise Grade": ["GitLab", "PostgreSQL", "Pinecone", "Redis", "Azure Blob Storage", "Amazon SES", "Auth0", "Prometheus", "Grafana", "ELK Stack", "Firewall / WAF", "AWS CloudFront", "HashiCorp Vault", "Stripe", "Docker", "Kubernetes", "GitHub Copilot"],
 };

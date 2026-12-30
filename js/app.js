@@ -154,6 +154,9 @@
   // tools & logos stat = every logo the site uses
   $("#statLogos").dataset.count = Object.keys(LOGOS).length;
   $("#statAi").dataset.count = AI_CATEGORIES.length;
+  $("#statBase").dataset.count = CATEGORIES.length;
+  // every lab tab, plus the Git lab and the database chooser
+  $("#statLabs").dataset.count = $$("#labs [data-panel], #ai-labs [data-ailab-panel], #devops-labs [data-ops-panel]").length + 2;
 
   const countUp = (el) => {
     const target = +el.dataset.count;
@@ -261,7 +264,7 @@
     const lab = e.target.closest("[data-lab]");
     if (lab) {
       modal.close();
-      if (lab.dataset.tab) (lab.dataset.lab === "ai-labs" ? selectAiLab : selectLab)(lab.dataset.tab);
+      if (lab.dataset.tab) ({ "ai-labs": selectAiLab, "devops-labs": selectOps }[lab.dataset.lab] || selectLab)(lab.dataset.tab);
       $("#" + lab.dataset.lab).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
     }
   });
@@ -1300,6 +1303,10 @@
     agentRunning = false;
     $("#agentRun").disabled = false;
   });
+
+  /* ================= Extra labs (js/labs-extra.js) ================= */
+  const extraLabs = window.initExtraLabs ? window.initExtraLabs({ $, $$, esc, sleep, rand, icon, logo, toast, reduceMotion }) : null;
+  const selectOps = extraLabs ? extraLabs.selectOps : () => {};
 
   /* ================= Scroll: reveal, nav, progress ================= */
   hydrateIcons();

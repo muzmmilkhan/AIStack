@@ -192,6 +192,11 @@ window.LOGOS = {
   "title": "Kubernetes",
   "hex": "326CE5"
  },
+ "render": {
+  "title": "Render",
+  "hex": "000000",
+  "badge": true
+ },
  "x": {
   "title": "X",
   "hex": "000000"
